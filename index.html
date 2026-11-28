@@ -40,9 +40,9 @@ Copy
         <a href="#how" class="btn btn-secondary">كيف يعمل؟</a>
       </div>
       <div class="hero-stats">
-        <div class="stat"><span class="stat-num">+500</span><span class="stat-label">مستخدم</span></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">أنواع تمويل</span></div>
         <div class="stat-divider"></div>
-        <div class="stat"><span class="stat-num">+1200</span><span class="stat-label">مقارنة منجزة</span></div>
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">تسجيل مطلوب</span></div>
         <div class="stat-divider"></div>
         <div class="stat"><span class="stat-num">100%</span><span class="stat-label">مجاني</span></div>
       </div>
@@ -95,6 +95,7 @@ Copy
           <div class="input-group"><label>📋 إجمالي الالتزامات الشهرية (ر.س)</label><input type="number" id="obligations" placeholder="مثال: 2000" class="input"/><span class="input-hint">قروض، بطاقات، أقساط حالية</span></div>
           <div class="input-group"><label>🏦 مبلغ التمويل المطلوب (ر.س)</label><input type="number" id="loanAmount" placeholder="مثال: 500000" class="input"/></div>
           <div class="input-group"><label>📅 الفترة الزمنية القصوى</label><select id="maxYears" class="input"><option value="5">5 سنوات</option><option value="10">10 سنوات</option><option value="15">15 سنة</option><option value="20">20 سنة</option><option value="25" selected>25 سنة</option><option value="30">30 سنة</option></select></div>
+          <div class="input-group"><label>📐 طريقة احتساب الربح</label><select id="rateType" class="input"><option value="flat" selected>نسبة ثابتة (Flat) — الشائعة في إعلانات البنوك السعودية</option><option value="apr">نسبة سنوية متناقصة (APR)</option></select></div>
         </div>
         <button class="btn btn-primary btn-lg" onclick="calculateEligibility()">احسب الأهلية واعرض الخيارات ←</button>
       </div>
@@ -106,6 +107,7 @@ Copy
         </div>
         <div id="dbr-result"></div>
         <div class="options-header"><h4>🎯 الخيارات المتاحة — اختر خيارين للمقارنة</h4></div>
+        <p class="rate-note">⚠️ النسب المعروضة <strong>توضيحية</strong> وليست عروضاً فعلية من بنوك محددة. اطلب من جهة التمويل النسبة الفعلية ونسبة التكلفة السنوية (APR) قبل أي قرار.</p>
         <div class="options-grid" id="options-grid"></div>
         <div class="compare-selection" id="compare-selection" style="display:none">
           <div class="selected-info" id="selected-info"></div>
@@ -149,15 +151,13 @@ Copy
       <div class="section-header"><span class="section-tag">تواصل</span><h2 class="section-title">عندك اقتراح أو سؤال؟</h2></div>
       <div class="contact-grid">
         <div class="contact-info">
-          <div class="info-item"><span class="info-icon">📧</span><div><strong>البريد الإلكتروني</strong><p>hello@meezan.sa</p></div></div>
-          <div class="info-item"><span class="info-icon">🐦</span><div><strong>تويتر</strong><p>@MeezanApp</p></div></div>
-          <div class="info-item"><span class="info-icon">💬</span><div><strong>واتساب</strong><p>متاح قريبًا</p></div></div>
+          <div class="info-item"><span class="info-icon">🛠️</span><div><strong>ميزان مشروع تجريبي</strong><p>اقتراحاتك تصل مباشرة كتذكرة في صفحة المشروع على GitHub (تحتاج حساب GitHub).</p></div></div>
         </div>
-        <form class="contact-form" onsubmit="return false;">
-          <div class="input-group"><label>الاسم</label><input type="text" placeholder="اسمك" class="input"/></div>
-          <div class="input-group"><label>البريد الإلكتروني</label><input type="email" placeholder="email@example.com" class="input"/></div>
-          <div class="input-group"><label>رسالتك</label><textarea rows="4" placeholder="اكتب رسالتك هنا..." class="input textarea"></textarea></div>
-          <button type="submit" class="btn btn-primary full-width">إرسال</button>
+        <form class="contact-form" id="feedbackForm">
+          <div class="input-group"><label>الاسم</label><input type="text" id="fbName" placeholder="اسمك (اختياري)" class="input"/></div>
+          <div class="input-group"><label>البريد الإلكتروني</label><input type="email" id="fbEmail" placeholder="email@example.com (اختياري)" class="input"/></div>
+          <div class="input-group"><label>رسالتك</label><textarea rows="4" id="fbMsg" required placeholder="اكتب اقتراحك أو سؤالك هنا..." class="input textarea"></textarea></div>
+          <button type="submit" class="btn btn-primary full-width">إرسال عبر GitHub ↗</button>
         </form>
       </div>
     </div>
@@ -167,16 +167,18 @@ Copy
     <div class="container footer-inner">
       <div class="footer-brand"><a href="#" class="logo"><span class="logo-icon">⚖️</span><span class="logo-text">ميزان</span></a><p>أداة مقارنة مالية بسيطة وشفافة</p></div>
       <div class="footer-links"><a href="#features">المميزات</a><a href="#how">كيف يعمل</a><a href="#tool">الأداة</a><a href="#contact">تواصل</a></div>
-      <div class="footer-bottom"><p>© 2025 ميزان — جميع الحقوق محفوظة</p></div>
+      <div class="footer-bottom"><p>© 2026 ميزان — جميع الحقوق محفوظة</p></div>
     </div>
   </footer>
  
 <script>
 let financeType='personal', selectedOptions=[], generatedOptions=[];
+document.addEventListener('DOMContentLoaded',()=>{const f=document.getElementById('feedbackForm');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const msg=document.getElementById('fbMsg').value.trim();if(!msg)return;const who=[document.getElementById('fbName').value.trim(),document.getElementById('fbEmail').value.trim()].filter(Boolean).join(' — ');const body=msg+(who?`\n\n— ${who}`:'');window.open('https://github.com/motaazo/Meezan/issues/new?title='+encodeURIComponent('اقتراح: '+msg.slice(0,50))+'&body='+encodeURIComponent(body),'_blank','noopener');});});
 function setType(t,b){financeType=t;document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');}
 const fmt=n=>n>0?Math.round(n).toLocaleString('ar-SA')+' ر.س':'— ر.س';
 const fmtY=m=>{const y=Math.floor(m/12),mo=m%12;return y>0&&mo>0?`${y} سنة و${mo} أشهر`:y>0?`${y} سنة`:`${mo} شهر`;};
-function calcM(a,m,r){if(!r)return a/m;const x=r/100/12;return(a*x*Math.pow(1+x,m))/(Math.pow(1+x,m)-1);}
+function calcM(a,m,r,type){if(!r)return a/m;if(type==='flat')return (a+a*(r/100)*(m/12))/m;const x=r/100/12;return(a*x*Math.pow(1+x,m))/(Math.pow(1+x,m)-1);}
+const rateTypeLabel=t=>t==='flat'?'ثابتة':'متناقصة';
  
 function calculateEligibility(){
   const inc=parseFloat(document.getElementById('income').value)||0;
@@ -191,6 +193,7 @@ function calculateEligibility(){
   else if(dbr>20){dbrHTML=`<div class="dbr-card yellow"><div class="dbr-icon">⚡</div><div class="dbr-info"><strong>أهلية متوسطة</strong><p>نسبة الالتزامات ${dbr.toFixed(1)}% — يمكنك قسط حتى ${fmt(maxP)} شهرياً</p></div></div>`;}
   else{dbrHTML=`<div class="dbr-card green"><div class="dbr-icon">✅</div><div class="dbr-info"><strong>أهليتك ممتازة</strong><p>نسبة الالتزامات ${dbr.toFixed(1)}% فقط — يمكنك قسط حتى ${fmt(maxP)} شهرياً</p></div></div>`;}
   dbrHTML+=`<div class="dbr-stats"><div class="dbr-stat"><span>صافي الدخل</span><strong>${fmt(inc)}</strong></div><div class="dbr-stat"><span>الالتزامات الحالية</span><strong class="red-text">${fmt(obl)}</strong></div><div class="dbr-stat"><span>الحد الأقصى للقسط</span><strong class="green-text">${fmt(maxP>0?maxP:0)}</strong></div><div class="dbr-stat"><span>نسبة DBR</span><strong>${dbr.toFixed(1)}%</strong></div></div>`;
+  dbrHTML+=`<p class="rate-note">الحساب يستخدم حداً تقديرياً للاستقطاع 33% من صافي الدخل${financeType==='realestate'?'. حدود التمويل العقاري قد تكون أعلى وفق تعليمات البنك المركزي السعودي وتختلف حسب الدخل — تأكد من جهة التمويل':''}.</p>`;
   document.getElementById('dbr-result').innerHTML=dbrHTML;
   generateOptions(loan,maxY,maxP);
   document.getElementById('step2').style.display='block';
@@ -200,11 +203,12 @@ function calculateEligibility(){
 function generateOptions(amount,maxY,maxP){
   const rates={personal:[{l:'بنك أ',r:5.5},{l:'بنك ب',r:6.0},{l:'بنك ج',r:6.5},{l:'بنك د',r:7.0}],realestate:[{l:'بنك أ',r:4.5},{l:'بنك ب',r:5.0},{l:'بنك ج',r:5.5},{l:'بنك د',r:6.0}],car:[{l:'بنك أ',r:4.0},{l:'بنك ب',r:4.5},{l:'بنك ج',r:5.0},{l:'بنك د',r:5.5}]};
   const rList=rates[financeType]||rates.personal;
+  const rateType=(document.getElementById('rateType')||{}).value||'flat';
   const durs=[];for(let y=5;y<=maxY;y+=5)durs.push(y);
   generatedOptions=[];
   rList.forEach(bank=>durs.forEach(years=>{
-    const months=years*12,monthly=calcM(amount,months,bank.r),total=monthly*months,profit=total-amount;
-    generatedOptions.push({id:`${bank.l}-${years}`,bank:bank.l,rate:bank.r,years,months,monthly,total,profit,affordable:monthly<=maxP&&maxP>0,amount});
+    const months=years*12,monthly=calcM(amount,months,bank.r,rateType),total=monthly*months,profit=total-amount;
+    generatedOptions.push({id:`${bank.l}-${years}`,bank:bank.l,rate:bank.r,rateType,years,months,monthly,total,profit,affordable:monthly<=maxP&&maxP>0,amount});
   }));
   const grid=document.getElementById('options-grid');
   grid.innerHTML=generatedOptions.map((o,i)=>`
@@ -246,7 +250,7 @@ function showComparison(){
       <div class="comp-main">${fmt(a.monthly)}<span>/شهر</span></div>
       <div class="comp-rows">
         <div class="comp-row"><span>مبلغ التمويل</span><strong>${fmt(a.amount)}</strong></div>
-        <div class="comp-row"><span>نسبة الفائدة</span><strong>${a.rate}%</strong></div>
+        <div class="comp-row"><span>نسبة الربح</span><strong>${a.rate}% (${rateTypeLabel(a.rateType)})</strong></div>
         <div class="comp-row"><span>المدة</span><strong>${fmtY(a.months)}</strong></div>
         <div class="comp-row"><span>إجمالي المدفوع</span><strong>${fmt(a.total)}</strong></div>
         <div class="comp-row"><span>إجمالي الأرباح</span><strong class="red-text">${fmt(a.profit)}</strong></div>
@@ -265,7 +269,7 @@ function showComparison(){
       <div class="comp-main">${fmt(b.monthly)}<span>/شهر</span></div>
       <div class="comp-rows">
         <div class="comp-row"><span>مبلغ التمويل</span><strong>${fmt(b.amount)}</strong></div>
-        <div class="comp-row"><span>نسبة الفائدة</span><strong>${b.rate}%</strong></div>
+        <div class="comp-row"><span>نسبة الربح</span><strong>${b.rate}% (${rateTypeLabel(b.rateType)})</strong></div>
         <div class="comp-row"><span>المدة</span><strong>${fmtY(b.months)}</strong></div>
         <div class="comp-row"><span>إجمالي المدفوع</span><strong>${fmt(b.total)}</strong></div>
         <div class="comp-row"><span>إجمالي الأرباح</span><strong class="red-text">${fmt(b.profit)}</strong></div>
